@@ -1,0 +1,43 @@
+bundle_id = "mrg4-b9acd-k11sched-mn513-nobs-tuned"
+abi_version = "cacheon-op-abi-v0"
+
+[competition]
+arena = "inkling2mini-h200-node-v1"
+target = "engine"
+mode = "slot"
+
+[[ops]]
+slot = "model.layers.*"
+source = "bv_node/k2nodes.py"
+entry = "forward_layer"
+prepare = "prepare_layer"
+architectures = ["sm90"]
+cuda_sources = ["bv_core/pro4.cuh", "bv_core/fa8m.cuh", "bv_core/lmq.cuh", "bv_moe/mdec.cuh", "bv_moe/mdg2.cuh", "bv_moe/rfu.cuh", "bv_moe/mdg3.cuh", "bv_moe/rfx.cuh", "bv_moe/mdg2x.cuh", "bv_moe/mdg2xs.cuh", "bv_moe/mdg3s.cuh", "bv_core/pre.cuh", "bv_core/pre_e.cuh", "bv_core/prem.cuh", "bv_core/pkv.cuh", "bv_core/arx.cuh", "bv_core/scn.cuh", "bv_moe/swb.cuh", "bv_core/lhp.cuh", "bv_core/kv8.cuh", "bv_dense/pg.cuh", "bv_dense/dd.cuh", "bv_core/wv.cuh", "bv_core/wve.cuh", "bv_moe/mfr.cuh", "bv_moe/frc.cuh", "bv_moe/msn.cuh", "bv_moe/msn3.cuh", "bv_moe/msnl.cuh", "bv_moe/msn8.cuh", "bv_moe/mx8.cuh", "bv_moe/mgx.cuh", "bv_core/cmn.cuh", "bv_core/cmc.cuh", "bv_core/ar1.cuh", "bv_core/mp1.cuh", "bv_core/spf_ar1.cuh", "bv_core/spf_scn.cuh", "bv_core/wvc.cuh", "bv_core/axc.cuh", "bv_moe/spx.cuh", "bv_core/kv8x.cuh", "bv_moe/r4dm_g13.cuh", "bv_dense/ufc.cuh", "bv_dense/opf.cuh", "bv_core/mn.cuh"]
+
+[[ops]]
+slot = "sglang.srt.managers.schedule_policy.PrefillAdder"
+source = "bv_base/engine.py"
+entry = "prefill_adder"
+
+[[ops]]
+slot = "model.logits_processor"
+source = "bv_core/logits.py"
+entry = "forward_logits"
+prepare = "prepare_logits"
+architectures = ["sm90"]
+cuda_sources = []
+
+[[ops]]
+slot = "sglang.srt.managers.scheduler.Scheduler._should_defer_prefill"
+source = "bv_sched/rf2.py"
+entry = "should_defer_prefill"
+
+[[ops]]
+slot = "queue_order"
+source = "bv_sched/order.py"
+entry = "order"
+
+[[ops]]
+slot = "tree_cache"
+source = "bv_sched/tcache.py"
+entry = "tree_cache"
